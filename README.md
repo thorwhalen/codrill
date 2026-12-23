@@ -38,6 +38,7 @@ To get random exercises for the `more_itertools` module
 ```python
 from codrill import Exercises
 import more_itertools.more as m
+
 e = Exercises(m)
 # and then repeatedly ask for random exercises.
 e.print_random_exercise()
@@ -67,7 +68,7 @@ import ut.util.uiter as m
 #   https://github.com/thorwhalen/ut/blob/master/util/uiter.py
 
 for snippet in snippets_of_funcs(m, max_code_lines=4, max_doc_lines=30):
-    if not snippet.startswith('_'):
+    if not snippet.startswith("_"):
         print(snippet)
         print()
 ```
