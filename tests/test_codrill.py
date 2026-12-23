@@ -46,3 +46,27 @@ def test_exercises_class():
     funcs = [_sample_func, _another_func]
     e = Exercises(funcs)
     assert len(e.snippets) == 2
+
+
+def test_print_random_exercise_prints_every_exercise_and_no_other(capsys):
+    e = Exercises([_sample_func, _another_func])
+    for _ in range(200):
+        e.print_random_exercise()
+    printed = capsys.readouterr().out
+    assert sum(printed.count(snippet) for snippet in e.snippets) == 200
+    assert all(snippet in printed for snippet in e.snippets)
+
+
+def _long_func(x):
+    """Add one, four times."""
+    x += 1
+    x += 1
+    x += 1
+    x += 1
+    return x
+
+
+def test_functions_with_too_many_code_lines_are_left_out():
+    # The definition, four additions and the return: the doc line does not count.
+    assert len(list(snippets_of_funcs([_long_func], max_code_lines=6))) == 1
+    assert list(snippets_of_funcs([_long_func], max_code_lines=5)) == []
