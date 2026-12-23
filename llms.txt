@@ -1,0 +1,18 @@
+# codrill
+
+> Extract code exercises from code itself
+
+## Pages
+
+- [codrill](index.html.md): Extract code exercises from code itself
+- [API reference](api.html.md): | codrill | Extract code exercises from code itself |
+- [codrill](_autosummary/codrill.html.md): Extract code exercises from code itself
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 20:23 UTC from commit a9a62bf on branch main, for codrill...
+
+## Optional
+
+- [codrill.md](codrill.md): Complete documentation in a single file.
+
+## Build
+
+- [build_info.json](build_info.json): build provenance (commit, version, tool versions, whether the docs match the package)

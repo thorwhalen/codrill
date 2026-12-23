@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "built_at": "2026-12-23T20:23:25Z",
+  "package": {
+    "name": "codrill",
+    "version": "0.0.3",
+    "display_name": "codrill",
+    "source": "pyproject.toml"
+  },
+  "git": {
+    "available": true,
+    "commit": "a9a62bf835ad89c10d62c13c901c30508798bd2f",
+    "short_commit": "a9a62bf",
+    "branch": "main",
+    "tags": [
+      "0.0.3"
+    ],
+    "dirty": false,
+    "remote_url": "https://github.com/thorwhalen/codrill",
+    "commit_url": "https://github.com/thorwhalen/codrill/commit/a9a62bf835ad89c10d62c13c901c30508798bd2f",
+    "error": null
+  },
+  "ci": {
+    "provider": "github",
+    "repository": "thorwhalen/codrill",
+    "sha": "38a08c9dfc4f2f046fa9f024e1dd37dea619370f",
+    "sha_in_history": true,
+    "ref": "refs/heads/main",
+    "ref_name": "main",
+    "run_id": "51429607919",
+    "run_url": "https://github.com/thorwhalen/codrill/actions/runs/51429607919",
+    "server_url": "https://github.com"
+  },
+  "tools": {
+    "epythet": "0.2.32",
+    "sphinx": "9.1.1",
+    "docutils": "0.22.4",
+    "python": "3.12.16"
+  },
+  "config": {
+    "theme": "auto",
+    "html_theme": "pydata_sphinx_theme",
+    "accent": "#006c72",
+    "mode": "auto",
+    "api_generator": "autosummary",
+    "ignore": [
+      "tests/",
+      "scrap/",
+      "examples/"
+    ],
+    "agent_outputs": true,
+    "aggregates": [
+      "md"
+    ],
+    "ai_artifacts": true,
+    "provenance": true,
+    "docs_dir": "docsrc"
+  },
+  "site": {
+    "modules_documented": 1,
+    "objects_documented": 0
+  },
+  "pypi": {
+    "checked": true,
+    "latest": "0.0.3",
+    "relation": "same",
+    "error": null
+  },
+  "reproduce": "git clone https://github.com/thorwhalen/codrill && cd codrill\ngit checkout a9a62bf835ad89c10d62c13c901c30508798bd2f\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "warnings": [],
+  "alignment": {
+    "aligned": true,
+    "notes": []
+  }
+}

@@ -1,0 +1,19 @@
+﻿codrill
+=======
+
+.. automodule:: codrill
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      callables_of_module
+      snippets_of_funcs
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Exercises
+   

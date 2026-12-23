@@ -1,0 +1,11 @@
+# codrill
+
+> Extract code exercises from code itself
+
+## Pages in this subsection
+
+- [codrill](codrill.html.md): Extract code exercises from code itself
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

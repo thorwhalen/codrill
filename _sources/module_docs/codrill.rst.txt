@@ -1,4 +1,0 @@
-codrill
-=======
-.. automodule:: codrill
-   :members:
