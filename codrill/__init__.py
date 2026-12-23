@@ -32,7 +32,7 @@ optimize learning.
 """
 
 from inspect import getsourcelines, getdoc, ismodule, signature
-from random import randint
+from random import choice
 
 
 def callables_of_module(m):
@@ -54,7 +54,7 @@ def snippets_of_funcs(
         if doc:
             try:
                 n_doc_lines = len(doc.split("\n"))
-                source_lines = getsourcelines(func)
+                source_lines, _ = getsourcelines(func)
                 if (
                     n_doc_lines <= max_doc_lines
                     and (len(source_lines) - n_doc_lines) <= max_code_lines
@@ -78,5 +78,4 @@ class Exercises:
         self.snippets = list(_gen)
 
     def print_random_exercise(self):
-        i = randint(0, len(self.snippets))
-        print(self.snippets[i])
+        print(choice(self.snippets))
