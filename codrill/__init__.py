@@ -31,6 +31,8 @@ optimize learning.
 
 """
 
+import ast
+import warnings
 from inspect import getsourcelines, getdoc, ismodule, signature
 from random import choice
 
@@ -43,6 +45,28 @@ def callables_of_module(m):
         yield func
 
 
+def _docstring_source_lines(source_lines):
+    source = "".join(source_lines)
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # e.g. an invalid escape in a docstring
+            if source[0].isspace():
+                # Keep the indentation of nested definitions and multiline strings.
+                definition = ast.parse("if True:\n" + source).body[0].body[0]
+            else:
+                definition = ast.parse(source).body[0]
+    except SyntaxError:  # the lines of a lambda can be a part of a statement
+        return 0
+    if not isinstance(
+        definition, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+    ):
+        return 0
+    if ast.get_docstring(definition, clean=False) is None:
+        return 0
+    docstring = definition.body[0]
+    return docstring.end_lineno - docstring.lineno + 1
+
+
 def snippets_of_funcs(
     funcs, max_code_lines=12, max_doc_lines=15, ignored_exceptions=(ValueError,)
 ):
@@ -53,12 +77,11 @@ def snippets_of_funcs(
         doc = getdoc(func)
         if doc:
             try:
-                n_doc_lines = len(doc.split("\n"))
+                if len(doc.split("\n")) > max_doc_lines:
+                    continue
                 source_lines, _ = getsourcelines(func)
-                if (
-                    n_doc_lines <= max_doc_lines
-                    and (len(source_lines) - n_doc_lines) <= max_code_lines
-                ):
+                code_lines = len(source_lines) - _docstring_source_lines(source_lines)
+                if code_lines <= max_code_lines:
                     yield f"{func.__name__}{signature(func)}\n'''{doc}'''"
             except ignored_exceptions:
                 pass

@@ -70,3 +70,54 @@ def test_functions_with_too_many_code_lines_are_left_out():
     # The definition, four additions and the return: the doc line does not count.
     assert len(list(snippets_of_funcs([_long_func], max_code_lines=6))) == 1
     assert list(snippets_of_funcs([_long_func], max_code_lines=5)) == []
+
+
+def test_docstring_layout_does_not_change_the_code_limit():
+    def multiline(x, y):
+        """
+        Add two numbers together.
+        """
+        return x + y
+
+    funcs = [_sample_func, multiline]
+    snippets = list(snippets_of_funcs(funcs, max_code_lines=2, max_doc_lines=1))
+    assert len(snippets) == 2
+    assert snippets[1] == "multiline(x, y)\n'''Add two numbers together.'''"
+    assert list(snippets_of_funcs(funcs, max_code_lines=1)) == []
+
+
+def test_escaped_newline_counts_as_two_doc_lines_but_one_source_line():
+    def escaped(x):
+        """First line.\nSecond line."""
+        return x
+
+    assert list(snippets_of_funcs([escaped], max_code_lines=1)) == []
+    assert list(snippets_of_funcs([escaped], max_doc_lines=1)) == []
+    assert len(list(snippets_of_funcs([escaped], max_code_lines=2, max_doc_lines=2))) == 1
+
+
+def _with_doc(func, doc="Add one."):
+    func.__doc__ = doc
+    return func
+
+
+# fmt: off
+_lambda_on_its_own_line = _with_doc(
+    lambda x: x + 1)  # with the bracket, this line alone does not parse
+# fmt: on
+
+
+def test_source_lines_that_do_not_parse_alone_do_not_stop_the_listing():
+    snippets = list(snippets_of_funcs([_lambda_on_its_own_line, _sample_func]))
+    assert len(snippets) == 2
+    assert "Add one." in snippets[0]
+
+
+def test_an_invalid_escape_in_a_docstring_gives_no_warning(recwarn, tmp_path):
+    path = tmp_path / "escaped.py"
+    path.write_text('def f(x):\n    "Match \\d."\n    return x\n')
+    namespace = {}
+    exec(compile(path.read_text(), str(path), "exec"), namespace)
+    recwarn.clear()
+    assert len(list(snippets_of_funcs([namespace["f"]]))) == 1
+    assert not recwarn.list
