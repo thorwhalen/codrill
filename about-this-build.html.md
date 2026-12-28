@@ -1,6 +1,6 @@
 # About this build
 
-This documentation was built on **2026-12-23 20:23 UTC** from commit a9a62bf on branch main, for **codrill 0.0.3** (from pyproject.toml).
+This documentation was built on **2026-12-28 06:17 UTC** from commit 00efd95 on branch main, for **codrill 0.0.4** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -9,9 +9,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | a9a62bf835ad89c10d62c13c901c30508798bd2f |
+| Commit              | 00efd95c7e83980184112b073857372cb4619452 |
 | Branch              | main                                     |
-| Tags at this commit | 0.0.3                                    |
+| Tags at this commit | 0.0.4                                    |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/thorwhalen/codrill    |
 
@@ -20,15 +20,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/codrill                                                            |
-| Run          | 51429607919                                                                   |
+| Run          | 52237953491                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 38a08c9dfc4f2f046fa9f024e1dd37dea619370f (in the history of the built commit) |
+| Event commit | 9a9a4d7b698c91acdd888be0ff515bf0c755581b (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.32  |
+| epythet  | 0.2.36  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -47,14 +47,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.0.3, the same as the documented version.
+Latest release: 0.0.4, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/codrill && cd codrill
-git checkout a9a62bf835ad89c10d62c13c901c30508798bd2f
-pip install "epythet==0.2.32"
+git checkout 00efd95c7e83980184112b073857372cb4619452
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

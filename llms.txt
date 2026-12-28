@@ -7,7 +7,7 @@
 - [codrill](index.html.md): Extract code exercises from code itself
 - [API reference](api.html.md): | codrill | Extract code exercises from code itself |
 - [codrill](_autosummary/codrill.html.md): Extract code exercises from code itself
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 20:23 UTC from commit a9a62bf on branch main, for codrill...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-28 06:17 UTC from commit 00efd95 on branch main, for codrill...
 
 ## Optional
 
